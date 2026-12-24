@@ -120,6 +120,13 @@ main{padding-top:20px}.art{padding:18px;aspect-ratio:1.42}.round{width:34px;heig
 #library{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.hex{font-size:clamp(10px,2.9vw,13px)}#colors{gap:6px}.tools{gap:12px}.plain{font-size:13px}
 footer.row{flex-wrap:wrap}.formats button{padding:6px 10px}.link{font-size:13px}.art{border-radius:10px}.stage{border-radius:8px}
 }
+
+#angleButtons {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+}
+
 </style>
 </head>
 <body>
@@ -141,6 +148,18 @@ footer.row{flex-wrap:wrap}.formats button{padding:6px 10px}.link{font-size:13px}
 <div><div class="row"><h3>Color stops</h3><div class="tools"><button class="plain" id="reverse"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg> Reverse</button><button class="plain" id="reset"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg> Reset</button></div></div>
 <div id="colors"></div></div>
 <div><label class="row title" for="angle">Angle <output id="degrees"></output></label><input id="angle" type="range" min="0" max="359"></div>
+
+<div id="angleButtons">
+  <button onclick="setAngleValue(0)">↑</button>
+  <button onclick="setAngleValue(45)">↗</button>
+  <button onclick="setAngleValue(90)">→</button>
+  <button onclick="setAngleValue(135)">↘</button>
+  <button onclick="setAngleValue(180)">↓</button>
+  <button onclick="setAngleValue(225)">↙</button>
+  <button onclick="setAngleValue(270)">←</button>
+  <button onclick="setAngleValue(315)">↖</button>
+</div>
+
 <div class="export">
 <div class="row"><h3>Export</h3><div class="formats" role="group" aria-label="Export format"><button>CSS</button><button>SVG</button><button>JSON</button><button>Tokens</button></div></div>
 <input type="hidden" id="format" value="CSS">
@@ -172,6 +191,15 @@ footer.row{flex-wrap:wrap}.formats button{padding:6px 10px}.link{font-size:13px}
 <script src="contrast.js"></script>
 <script src="gradients.js"></script>
 <script>
+
+
+function setAngleValue(angleValue) {
+  angleRange = document.getElementById("angle");
+  angleRange.value = angleValue;
+  render()
+  
+}
+
 // Pick the foreground at each control's position without tinting the gradient.
 function adaptLabels(angle){
  const box=el('preview').getBoundingClientRect()
@@ -195,7 +223,7 @@ function render(){
  const angle=+el('angle').value, format=el('format').value
  el('preview').style.background=css(stops,angle)
  adaptLabels(angle)
- el('preview').setAttribute('aria-label',stops.join(' to ')+' at '+angle+' degrees')
+ el('preview').setAttribute('aria-label',stops.join(' to ')+' at'+ angle +' degrees')
  el('angle').style.setProperty('--fill',angle/359*100+'%')
  document.querySelectorAll('.formats button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===format))
  el('degrees').value=angle+'°'
