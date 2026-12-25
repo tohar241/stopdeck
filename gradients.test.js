@@ -29,6 +29,24 @@ for(const [angle,coords] of [[0,[.5,1,.5,0]],[90,[0,.5,1,.5]],[135,[0,0,1,1]],[2
   })
 }
 
+test('SVG endpoints extend beyond the square at 30 degrees and reverse at 210', () => {
+  function endpoints(angle) {
+    const svg = encodeGradient(['#000000', '#ffffff'], angle, 'SVG')
+    return Object.fromEntries(
+      [...svg.matchAll(/([xy][12])="([^"]+)"/g)].map(([, key, value]) => [key, Number(value)])
+    )
+  }
+
+  const forward = endpoints(30)
+  const reverse = endpoints(210)
+  assert.ok(forward.y1 > 1)
+  assert.ok(forward.y2 < 0)
+  for (const axis of ['x', 'y']) {
+    assert.ok(Math.abs(forward[axis + '1'] - reverse[axis + '2']) < 1e-6, axis + '1')
+    assert.ok(Math.abs(forward[axis + '2'] - reverse[axis + '1']) < 1e-6, axis + '2')
+  }
+})
+
 // Issue #10: SVG stops stay evenly spaced for two to five colors.
 const spacingSets = {
   2: ['#071b33', '#ffc58e'],
