@@ -258,8 +258,9 @@ el('copy').onclick=async()=>{
 }
 el('save').onclick=()=>{
  const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([el('code').value]))
  const format=el('format').value
+ const type={SVG:'image/svg+xml',CSS:'text/css',Tokens:'text/css'}[format]
+ a.href=URL.createObjectURL(new Blob([el('code').value],{type}))
  a.download=palettes[current][0].toLowerCase().replaceAll(' ','-')+(format==='Tokens'?'-tokens.css':'.'+format.toLowerCase())
  a.click()
  setTimeout(()=>URL.revokeObjectURL(a.href),5000)
