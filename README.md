@@ -21,7 +21,7 @@ Try **Solar Bloom** at 90 degrees. Reverse the colors and save as SVG for a squa
 | Export | How to use it |
 | --- | --- |
 | CSS | Paste the rule into a stylesheet and apply the gradient class |
-| SVG | Open the square vector in a browser or design tool |
+| SVG | Open the square vector in a browser or design tool, or   [use it as a page background](docs/svg-background.md)  |
 | JSON | Read the angle in CSS degrees and the array of evenly spaced hex colors |
 
 The SVG uses a square canvas. CSS adapts to its container, so diagonal gradients can look different on a wide banner.
